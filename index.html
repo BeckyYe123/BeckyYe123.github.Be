@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Becky | Adventure Begins 🎮</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #1e1f29, #2e3261);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Canvas background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: #1e1f29;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(0,0,0,0.5);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    nav .container {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+    nav .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffcc70;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #ffcc70;
+    }
+
+    /* Hero Section */
+    header {
+      text-align: center;
+      padding: 7rem 1rem;
+      position: relative;
+    }
+    header h1 {
+      font-size: 3rem;
+      color: #ffcc70;
+      margin-bottom: 1rem;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffcc70; }
+      to { text-shadow: 0 0 25px #ffcc70; }
+    }
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: auto;
+      opacity: 0.9;
+    }
+    .start-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      background: #ffcc70;
+      color: #1e1f29;
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .start-btn:hover {
+      transform: scale(1.05);
+      background: #ffd98e;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #ffcc70;
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      width: 60px;
+      height: 4px;
+      background: #ffcc70;
+      display: block;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+
+    .about p {
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .skill {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.8rem 1.2rem;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .skill:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 204, 112, 0.3);
+    }
+
+    /* Experience Cards */
+    .exp-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(5px);
+    }
+    .exp-item h3 {
+      color: #ffcc70;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contact */
+    .contact-info {
+      text-align: center;
+      font-size: 1.1rem;
+    }
+    .contact-info a {
+      color: #ffcc70;
+      font-weight: bold;
+    }
+
+    footer {
+      background: rgba(0,0,0,0.7);
+      text-align: center;
+      padding: 1rem;
+      color: #fff;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <div class="container">
+      <div class="logo">Becky</div>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Adventure Log</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <h1>Welcome, Traveler ✨</h1>
+    <p>You’ve entered Becky's realm — where creativity meets code, and adventures begin 🎮</p>
+    <a href="#about" class="start-btn">Start Journey</a>
+  </header>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      I'm Becky — a curious creator exploring computer science, game design, music, and storytelling.  
+      I love blending logic with imagination to build experiences that inspire others.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills & Powers</h2>
+    <div class="skills-list">
+      <div class="skill">Game Design ⚔️</div>
+      <div class="skill">Unity & C# 🧠</div>
+      <div class="skill">Creative Writing ✍️</div>
+      <div class="skill">AI & Data 📊</div>
+      <div class="skill">Mathematical Modeling 🧮</div>
+      <div class="skill">Music & Performance 🎶</div>
+      <div class="skill">Cosplay & Editing 🌟</div>
+      <div class="skill">Leadership 👑</div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Adventure Log</h2>
+
+    <div class="exp-item">
+      <h3>🏕️ AI & Big Data Summer Quests</h3>
+      <p>Completed missions in cutting-edge face & emotion recognition, and explored vast 3D data lands.</p>
+    </div>
+
+    <div class="exp-item">
+      <h3>🧙 Internship at Software Guild</h3>
+      <p>Trained under experienced developers, learning architectures and gaining inspiration for future games.</p>
+    </div>
+
+    <div class="exp-item">
+      <h3>🎮 Independent Game Creation</h3>
+      <p>Worked with a small team to build a 3D RPG prototype, solving slope physics through clever math tricks.</p>
+    </div>
+
+    <div class="exp-item">
+      <h3>🐾 Animal Protection Leader</h3>
+      <p>Forged alliances with major organizations to create real-world change.</p>
+    </div>
+
+    <div class="exp-item">
+      <h3>🎶 Musician & Creator</h3>
+      <p>Performing, editing MAD videos, and bringing stories to life through cosplay.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p>📧 <a href="mailto:dy319@scarletmail.rutgers.edu">dy319@scarletmail.rutgers.edu</a></p>
+      <p>🌍 New Brunswick, NJ</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Becky’s World ✨</p>
+  </footer>
+
+  <script>
+    // 🎇 背景粒子动画
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const numParticles = 60;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.radius = Math.random() * 2 + 1;
+        this.speedX = Math.random() * 0.6 - 0.3;
+        this.speedY = Math.random() * 0.6 - 0.3;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffcc70';
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < numParticles; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 🌟 滚动淡入动画
+    const sections = document.querySelectorAll('section');
+    const revealOnScroll = () => {
+      const trigger = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < trigger) {
+          sec.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
